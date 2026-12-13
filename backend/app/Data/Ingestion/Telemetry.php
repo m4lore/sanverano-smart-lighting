@@ -4,8 +4,11 @@ namespace App\Data\Ingestion;
 
 use App\Enums\AlarmCode;
 use Carbon\CarbonImmutable;
+use Spatie\LaravelData\Attributes\MapOutputName;
 use Spatie\LaravelData\Data;
+use Spatie\LaravelData\Mappers\SnakeCaseMapper;
 
+#[MapOutputName(SnakeCaseMapper::class)]
 class Telemetry extends Data
 {
     /**
