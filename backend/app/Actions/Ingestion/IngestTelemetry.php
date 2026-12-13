@@ -44,6 +44,8 @@ class IngestTelemetry
 
     private function addEnergy(Device $d, Telemetry $t): void
     {
+        if ($t->powerW < 0) return;
+
         $p = Reading::where('device_id', $d->id)
             ->where('measured_at', '<', $t->measuredAt)
             ->latest('measured_at')
