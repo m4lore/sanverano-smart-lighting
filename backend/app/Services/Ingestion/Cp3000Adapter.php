@@ -35,9 +35,7 @@ class Cp3000Adapter implements VendorAdapter
 
     public function parse(string $topic, string $payload, CarbonImmutable $receivedAt): Telemetry
     {
-        if (! preg_match(self::FORMAT, $payload, $m) || ! CarbonImmutable::canBeCreatedFromFormat($m['clock'], 'YmdHis')) {
-            throw new \Exception("Messaggio CP-3000 non valido: $payload");
-        }
+        if (! preg_match(self::FORMAT, $payload, $m) || ! CarbonImmutable::canBeCreatedFromFormat($m['clock'], 'YmdHis')) throw new \Exception("Messaggio CP-3000 non valido: $payload");
 
         $m = (object) $m;
         $c = CarbonImmutable::createFromFormat('YmdHis', $m->clock, 'Europe/Rome')->utc();

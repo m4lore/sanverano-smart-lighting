@@ -40,9 +40,7 @@ class ImportPlant
             'lot' => $lot,
         ]);
 
-        if ($lot->isCabinetOnly()) {
-            $c->device()->updateOrCreate(['vendor' => $v, 'external_id' => $c->code]);
-        }
+        if ($lot->isCabinetOnly()) $c->device()->updateOrCreate(['vendor' => $v, 'external_id' => $c->code]);
 
         $p = Point::updateOrCreate(['code' => $r->point_code], [
             'cabinet_id' => $c->id,
@@ -54,8 +52,6 @@ class ImportPlant
             'pole_code' => $r->pole_id,
         ]);
 
-        if ($r->device_id !== '') {
-            $p->device()->updateOrCreate(['vendor' => $v, 'external_id' => $r->device_id]);
-        }
+        if ($r->device_id !== '') $p->device()->updateOrCreate(['vendor' => $v, 'external_id' => $r->device_id]);
     }
 }
