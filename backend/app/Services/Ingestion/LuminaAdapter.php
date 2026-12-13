@@ -48,4 +48,9 @@ class LuminaAdapter implements VendorAdapter
     {
         return 5;
     }
+
+    public function reportsOnlyWhenLit(): bool
+    {
+        return true;
+    }
 }

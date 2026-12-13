@@ -57,4 +57,9 @@ class Cp3000Adapter implements VendorAdapter
     {
         return 15;
     }
+
+    public function reportsOnlyWhenLit(): bool
+    {
+        return false;
+    }
 }

@@ -15,4 +15,6 @@ interface VendorAdapter
     public function parse(string $topic, string $payload, CarbonImmutable $receivedAt): Telemetry;
 
     public function offlineAfterMinutes(): int;
+
+    public function reportsOnlyWhenLit(): bool;
 }
