@@ -8,6 +8,6 @@ if [ ! -f .env ]; then
     php artisan key:generate --no-interaction
 fi
 
-php artisan migrate --force --no-interaction
+php artisan migrate --force --seed --no-interaction
 
 exec php artisan serve --host=0.0.0.0 --port=8000
