@@ -4,15 +4,22 @@ namespace App\Actions\Ingestion;
 
 use App\Data\Ingestion\Telemetry;
 use App\Enums\DeviceStatus;
+use App\Models\Alarm;
 use App\Models\CounterReset;
 use App\Models\Device;
 use App\Models\DeviceState;
 use App\Models\EnergyHour;
 use App\Models\Reading;
+use Illuminate\Support\Facades\DB;
 
 class IngestTelemetry
 {
     public function handle(Telemetry $t): bool
+    {
+        return DB::transaction(fn () => $this->ingest($t));
+    }
+
+    private function ingest(Telemetry $t): bool
     {
         $d = Device::where('external_id', $t->externalId)->firstOrFail();
 
@@ -30,6 +37,7 @@ class IngestTelemetry
         ]);
 
         $this->addEnergy($d, $t);
+        $this->syncAlarms($d, $t);
 
         return true;
     }
@@ -59,5 +67,25 @@ class IngestTelemetry
         if ($wh <= 0) return;
 
         EnergyHour::incrementOrCreate(['device_id' => $d->id, 'hour' => $t->measuredAt->startOfHour()], 'wh', $wh, $wh);
+    }
+
+    private function syncAlarms(Device $d, Telemetry $t): void
+    {
+        Alarm::where('device_id', $d->id)
+            ->whereNull('cleared_at')
+            ->whereNotIn('raw_code', array_keys($t->alarms))
+            ->update(['cleared_at' => $t->measuredAt]);
+
+        foreach ($t->alarms as $alarm => $code) {
+            Alarm::firstOrCreate([
+                'device_id' => $d->id,
+                'raw_code' => $alarm,
+                'cleared_at' => null,
+            ],
+                [
+                    'code' => $code,
+                    'started_at' => $t->measuredAt,
+                ]);
+        }
     }
 }
