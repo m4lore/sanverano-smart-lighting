@@ -33,6 +33,27 @@ services:
         condition: service_healthy
       broker:
         condition: service_started
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@fsockopen('localhost', 8000) ? 0 : 1);"]
+      interval: 5s
+      start_period: 300s
+
+  worker:
+    build: docker/backend
+    command: php artisan mqtt:listen
+    restart: unless-stopped
+    environment:
+      MQTT_CLIENT_ID: civismart-worker
+      MQTT_CLEAN_SESSION: "false"
+      LOG_CHANNEL: stderr
+      LOG_LEVEL: info
+    volumes:
+      - ./backend:/var/www/html
+    depends_on:
+      backend:
+        condition: service_healthy
+      broker:
+        condition: service_started
 
   frontend:
     image: node:24-alpine
