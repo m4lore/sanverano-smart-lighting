@@ -1,0 +1,31 @@
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    container_name: sanverano-broker
+    ports:
+      - "1883:1883"   # MQTT
+      - "9001:9001"   # MQTT over WebSocket (handy if you connect from the browser)
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    restart: unless-stopped
+
+  field:
+    image: python:3.12-slim
+    container_name: sanverano-field
+    depends_on:
+      - broker
+    working_dir: /app
+    environment:
+      MQTT_HOST: broker
+      MQTT_PORT: "1883"
+      API_PORT: "8081"
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    ports:
+      - "8081:8081"   # vendor B mock REST API (NemaCtrl Cloud)
+    volumes:
+      - .:/app
+    # No Dockerfile needed: dependencies are installed at startup (~15 s).
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             python simulator.py serve"
+    restart: unless-stopped
