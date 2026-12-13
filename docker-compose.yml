@@ -1,0 +1,51 @@
+include:
+  - starter-kit/docker-compose.yml
+
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: sanverano
+      MYSQL_USER: sanverano
+      MYSQL_PASSWORD: sanverano
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: docker/backend
+    command: sh /docker/start.sh
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/var/www/html
+      - ./docker/backend/start.sh:/docker/start.sh:ro
+      - ./starter-kit/assets:/data/assets:ro
+    depends_on:
+      mysql:
+        condition: service_healthy
+      broker:
+        condition: service_started
+
+  frontend:
+    image: node:24-alpine
+    working_dir: /app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - frontend-node-modules:/app/node_modules
+    depends_on:
+      - backend
+
+volumes:
+  mysql-data:
+  frontend-node-modules:
