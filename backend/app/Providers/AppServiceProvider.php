@@ -2,6 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Cabinet;
+use App\Models\Point;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Relation::enforceMorphMap([
+            'point' => Point::class,
+            'cabinet' => Cabinet::class,
+        ]);
     }
 }
