@@ -63,7 +63,7 @@ class IngestTelemetry
                 'after_wh' => $t->energyWh,
             ]);
 
-            $wh = $t->energyWh;
+            return;
         }
 
         if ($wh <= 0) return;
