@@ -1,0 +1,39 @@
+<script setup>
+import { computed } from 'vue'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
+import { kw } from '@/utils/format'
+
+const props = defineProps({ cabinets: { type: Array, required: true } })
+const selectedId = defineModel({ type: Number, default: null })
+
+const selected = computed({
+    get: () => props.cabinets.find((c) => c.id === selectedId.value) ?? null,
+    set: (c) => (selectedId.value = c?.id ?? null),
+})
+</script>
+
+<template>
+    <DataTable
+        v-model:selection="selected"
+        :value="cabinets"
+        data-key="id"
+        selection-mode="single"
+        row-hover
+        scrollable
+        scroll-height="flex"
+        size="small"
+        class="min-h-0 p-2"
+    >
+        <Column field="code" header="Quadro" body-class="font-mono" />
+        <Column field="name" header="Nome" />
+        <Column field="lot" header="Lotto" />
+        <Column field="points" header="Punti" body-class="font-mono" />
+        <Column field="online" header="Online" body-class="font-mono" />
+        <Column field="offline" header="Offline" body-class="font-mono" />
+        <Column field="power_w" header="Potenza (kW)" body-class="font-mono">
+            <template #body="{ data }">{{ kw(data.power_w) }}</template>
+        </Column>
+        <Column field="alarms" header="Allarmi" body-class="font-mono" />
+    </DataTable>
+</template>
