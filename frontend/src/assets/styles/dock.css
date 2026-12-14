@@ -1,0 +1,22 @@
+.dock-link {
+    display: flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    color: var(--p-text-muted-color);
+    cursor: pointer;
+    transition:
+        transform 0.2s,
+        background 0.2s;
+}
+
+.dock-link:hover {
+    transform: scale(1.15);
+}
+
+.dock-link.router-link-exact-active {
+    background: var(--p-highlight-background);
+    color: var(--p-highlight-color);
+}

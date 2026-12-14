@@ -1,0 +1,19 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Inter Variable', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+:root {
+    --app-background: var(--p-surface-100);
+}
+
+.app-dark {
+    --app-background: #000000;
+}
+
+body {
+    background: var(--app-background);
+    color: var(--p-text-color);
+}
