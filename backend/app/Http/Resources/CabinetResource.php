@@ -16,7 +16,8 @@ class CabinetResource extends JsonResource
         $c = $this->lot->isCabinetOnly();
         $ds = $c ? collect([$this->device])->filter() : $this->pointDevices;
         $per = $c ? $this->points_count : 1;
-        $on = $ds->filter(fn ($d) => $d->state && $d->state->status !== DeviceStatus::Offline)->count() * $per;
+        $up = $ds->filter(fn ($d) => $d->state && $d->state->status !== DeviceStatus::Offline);
+        $on = $up->count() * $per;
 
         return [
             'id' => $this->id,
@@ -26,7 +27,7 @@ class CabinetResource extends JsonResource
             'points' => $this->points_count,
             'online' => $on,
             'offline' => $this->points_count - $on,
-            'power_w' => round($ds->sum(fn ($d) => $d->state?->power_w), 1),
+            'power_w' => round($up->sum(fn ($d) => (float) $d->state->power_w), 1),
             'alarms' => $ds->sum('alarms_count'),
         ];
     }
