@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 #[Fillable(['device_id', 'code', 'raw_code', 'started_at', 'cleared_at'])]
 class Alarm extends Model
 {
+    /** @return BelongsTo<Device, $this> */
     public function device(): BelongsTo
     {
         return $this->belongsTo(Device::class);
