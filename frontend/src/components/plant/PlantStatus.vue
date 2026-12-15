@@ -1,20 +1,30 @@
 <script setup>
 import { computed } from 'vue'
-import Message from 'primevue/message'
+import '@/assets/styles/status.css'
 
 const props = defineProps({
     updatedAt: { type: Date, default: null },
     failed: { type: Boolean, default: false },
 })
 
-const text = computed(() => {
-    const t = props.updatedAt?.toLocaleTimeString('it-IT')
-    if (!props.failed) return t && `Aggiornato alle ${t}`
-    return t ? `API non raggiungibile: dati fermi alle ${t}` : 'API non raggiungibile'
+const time = computed(() => props.updatedAt?.toLocaleTimeString('it-IT'))
+const label = computed(() => {
+    if (!props.failed) return 'Aggiornato alle'
+    return time.value ? 'API non raggiungibile: dati fermi alle' : 'API non raggiungibile'
 })
 </script>
 
 <template>
-    <Message v-if="failed" severity="error" variant="simple" size="small">{{ text }}</Message>
-    <span v-else class="text-sm text-(--p-text-muted-color)">{{ text }}</span>
+    <p
+        v-if="time || failed"
+        :role="failed ? 'alert' : null"
+        class="flex h-10 items-center gap-2 rounded-full border border-(--band-border) px-3.5 text-sm"
+    >
+        <span
+            class="size-2 rounded-full"
+            :class="failed ? 'bg-(--status-offline)' : 'bg-(--p-traffic-yellow)'"
+        />
+        {{ label }}
+        <span v-if="time" class="font-mono">{{ time }}</span>
+    </p>
 </template>

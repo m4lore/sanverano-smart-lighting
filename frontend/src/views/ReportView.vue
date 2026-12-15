@@ -1,9 +1,27 @@
+<script setup>
+import { usePlantStore } from '@/stores/plant'
+import { usePolling } from '@/composables/usePolling'
+import PageFrame from '@/components/layout/PageFrame.vue'
+
+const plant = usePlantStore()
+usePolling(plant.load)
+</script>
+
 <template>
-    <main class="mx-auto flex w-full max-w-5xl flex-col gap-2 px-6 pt-12">
-        <h2 class="text-3xl font-semibold">Report 30 giorni</h2>
-        <p class="text-(--p-text-muted-color)">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
-            incididunt ut labore et dolore magna aliqua.
-        </p>
-    </main>
+    <PageFrame
+        title="Report 30 giorni"
+        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        :kpis="plant.kpis"
+        :updated-at="plant.updatedAt"
+        :failed="plant.failed"
+    >
+        <section
+            class="rounded-xl border border-(--p-content-border-color) bg-(--p-content-background) p-6"
+        >
+            <p class="max-w-prose text-(--p-text-muted-color)">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
+                incididunt ut labore et dolore magna aliqua.
+            </p>
+        </section>
+    </PageFrame>
 </template>
