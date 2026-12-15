@@ -20,3 +20,8 @@
     background: var(--p-highlight-background);
     color: var(--p-highlight-color);
 }
+
+.dock-link.router-link-exact-active .p-avatar {
+    background: transparent;
+    color: inherit;
+}

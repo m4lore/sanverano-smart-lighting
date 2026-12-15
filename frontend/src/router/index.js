@@ -19,6 +19,7 @@ const router = createRouter({
                     name: 'report',
                     component: () => import('@/views/ReportView.vue'),
                 },
+                { path: 'user', name: 'user', component: () => import('@/views/UserView.vue') },
             ],
         },
     ],
