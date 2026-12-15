@@ -11,6 +11,9 @@ class PointController extends Controller
 {
     public function index(): AnonymousResourceCollection
     {
-        return PointResource::collection(Point::whereRelation('cabinet', 'lot', '!=', Lot::B)->orderBy('id')->get());
+        return PointResource::collection(Point::whereRelation('cabinet', 'lot', '!=', Lot::B)
+            ->with('device:id,owner_id')
+            ->orderBy('id')
+            ->get());
     }
 }

@@ -4,7 +4,9 @@ namespace App\Services\Ingestion;
 
 use App\Data\Ingestion\Telemetry;
 use App\Enums\AlarmCode;
+use App\Enums\CommandAction;
 use App\Enums\Vendor;
+use App\Models\Command;
 use Carbon\CarbonImmutable;
 
 class Cp3000Adapter implements VendorAdapter
@@ -30,7 +32,7 @@ class Cp3000Adapter implements VendorAdapter
 
     public function topic(): string
     {
-        return 'cp3000/+/data';
+        return config()->string('sanverano.cp3000.telemetry_topic');
     }
 
     public function parse(string $topic, string $payload, CarbonImmutable $receivedAt): Telemetry
@@ -61,5 +63,25 @@ class Cp3000Adapter implements VendorAdapter
     public function reportsOnlyWhenLit(): bool
     {
         return false;
+    }
+
+    public function commandActions(): array
+    {
+        return [CommandAction::On, CommandAction::Off];
+    }
+
+    public function commandTopic(string $externalId): string
+    {
+        return str_replace('{id}', $externalId, config()->string('sanverano.cp3000.command_topic'));
+    }
+
+    public function commandPayload(Command $command): string
+    {
+        return 'SET;RELAY;0;'.strtoupper($command->action->value);
+    }
+
+    public function commandTimeoutSeconds(): int
+    {
+        return config()->integer('sanverano.cp3000.command_timeout_seconds');
     }
 }

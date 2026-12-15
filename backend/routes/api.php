@@ -1,8 +1,12 @@
 <?php
 
 use App\Http\Controllers\CabinetController;
+use App\Http\Controllers\DeviceCommandController;
+use App\Http\Controllers\DeviceController;
 use App\Http\Controllers\PointController;
 use Illuminate\Support\Facades\Route;
 
 Route::apiResource('cabinets', CabinetController::class)->only(['index']);
 Route::apiResource('points', PointController::class)->only(['index']);
+Route::apiResource('devices', DeviceController::class)->only(['show']);
+Route::apiResource('devices.commands', DeviceCommandController::class)->only(['store']);

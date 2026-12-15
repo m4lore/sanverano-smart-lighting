@@ -54,6 +54,12 @@ class Device extends Model
         return $this->hasMany(Command::class);
     }
 
+    /** @return HasOne<Command, $this> */
+    public function lastCommand(): HasOne
+    {
+        return $this->hasOne(Command::class)->latestOfMany('sent_at');
+    }
+
     protected function casts(): array
     {
         return [

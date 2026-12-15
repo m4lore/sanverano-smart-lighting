@@ -19,4 +19,17 @@ return [
         LuminaAdapter::class,
         Cp3000Adapter::class,
     ],
+
+    'lumina' => [
+        'telemetry_topic' => 'lumina/v2/sanverano/+/telemetry',
+        'command_topic' => 'lumina/v2/sanverano/{id}/cmd',
+        'ack_topic' => 'lumina/v2/sanverano/+/ack',
+        'command_timeout_seconds' => 30,
+    ],
+
+    'cp3000' => [
+        'telemetry_topic' => 'cp3000/+/data',
+        'command_topic' => 'cp3000/{id}/cmd',
+        'command_timeout_seconds' => 300,
+    ],
 ];

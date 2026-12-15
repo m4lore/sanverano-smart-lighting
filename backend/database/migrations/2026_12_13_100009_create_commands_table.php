@@ -15,16 +15,16 @@ return new class extends Migration
          * user_id    who sent it
          * action     on, off or dim
          * value      dim level 0-100; empty for on and off
-         * status     sent, accepted, confirmed, failed, expired or unconfirmed
+         * status     sent, confirmed, failed, expired or unconfirmed
          * sent_at    when it was sent, UTC
          * acked_at   when the ack arrived, UTC; Lot A only
          * ack_code   the ack code 0-4; Lot A only
          * closed_at  when it reached its final status, UTC
          *
          * Examples
-         *   A  LUM-000001  dim 40  -> {"id":"<uuid>","op":"dim","value":40,"ttl_s":30}, ack with code 0
+         *   A  LUM-000001  dim 40  -> {"id":"<uuid>","op":"dim","value":40,"ttl_s":30}, the ack with res ok and code 0 confirms it
          *   B  NC-1641     on      -> POST /devices/NC-1641/commands, then poll the job until DONE or ERROR
-         *   C  0042        dim 70  -> SET;DIM;0;70, no ack: confirmed only by the next telemetry
+         *   C  0042        off     -> SET;RELAY;0;OFF, no ack: settled by the next telemetry
          */
         Schema::create('commands', function (Blueprint $table) {
             $table->uuid('id')->primary();

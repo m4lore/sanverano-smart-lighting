@@ -24,6 +24,7 @@ class CabinetResource extends JsonResource
             'code' => $this->code,
             'name' => $this->name,
             'lot' => $this->lot,
+            'device_id' => $this->device?->id,
             'points' => $this->points_count,
             'online' => $on,
             'offline' => $this->points_count - $on,

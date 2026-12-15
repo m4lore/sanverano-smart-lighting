@@ -16,6 +16,7 @@ class PointResource extends JsonResource
             'id' => $this->id,
             'code' => $this->code,
             'cabinet_id' => $this->cabinet_id,
+            'device_id' => $this->device?->id,
             'line' => $this->line,
             'rated_power_w' => $this->rated_power_w,
             'lamp_type' => $this->lamp_type,
