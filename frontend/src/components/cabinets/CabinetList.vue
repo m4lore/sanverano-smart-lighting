@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
+import CabinetStatus from './CabinetStatus.vue'
 import { kw } from '@/utils/format'
 
 const props = defineProps({ cabinets: { type: Array, required: true } })
@@ -26,6 +27,9 @@ const selected = computed({
         class="min-h-0 p-2"
     >
         <Column field="code" header="Quadro" body-class="font-mono" />
+        <Column header="Stato">
+            <template #body="{ data }"><CabinetStatus :cabinet="data" /></template>
+        </Column>
         <Column field="name" header="Nome" />
         <Column field="lot" header="Lotto" />
         <Column field="points" header="Punti" body-class="font-mono" />
