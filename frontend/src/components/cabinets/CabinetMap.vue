@@ -1,15 +1,15 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
+import { onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import '@/assets/styles/map.css'
 import AutoComplete from 'primevue/autocomplete'
 
 const props = defineProps({ points: { type: Array, required: true } })
+const selected = defineModel('selected', { type: Number, default: null })
 const el = useTemplateRef('el')
 const query = ref('')
 const matches = ref([])
-const found = computed(() => (query.value?.code ? query.value : null))
 const markers = new Map()
 let map
 let layer
@@ -24,6 +24,7 @@ function overview() {
 
 function draw() {
     query.value = ''
+    selected.value = null
     layer.clearLayers()
     markers.clear()
     props.points.forEach((p) =>
@@ -34,6 +35,7 @@ function draw() {
                     `<b>${p.code}</b><span>${p.rated_power_w} W ${p.lamp_type}, fase L${p.line}</span>`,
                     { className: 'lamp-tip', direction: 'top', offset: [0, -8] },
                 )
+                .on('click', () => (query.value = p))
                 .addTo(layer),
         ),
     )
@@ -58,17 +60,13 @@ onMounted(() => {
 })
 
 watch(() => props.points, draw)
-watch(found, (p, old) => {
-    if (old) markers.get(old.id)?.setRadius(5).closeTooltip().getElement().classList.remove('found')
-    if (p) {
-        map.setView([p.lat, p.lng], 18)
-        markers
-            .get(p.id)
-            .setRadius(8)
-            .bringToFront()
-            .openTooltip()
-            .getElement()
-            .classList.add('found')
+watch(query, (q) => (selected.value = q?.id ?? null))
+watch(selected, (id, old) => {
+    markers.get(old)?.setRadius(5).closeTooltip().getElement().classList.remove('found')
+    const m = markers.get(id)
+    if (m) {
+        map.setView(m.getLatLng(), 18)
+        m.setRadius(8).bringToFront().openTooltip().getElement().classList.add('found')
     } else {
         overview()
     }
