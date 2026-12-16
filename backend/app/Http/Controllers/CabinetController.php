@@ -11,7 +11,7 @@ class CabinetController extends Controller
 {
     public function index(): AnonymousResourceCollection
     {
-        $d = fn ($q) => $q->with('state')->withCount(['alarms' => fn ($a) => $a->whereNull('cleared_at')]);
+        $d = fn ($q) => $q->with(['state', 'alarms' => fn ($a) => $a->whereNull('cleared_at')->orderBy('started_at')]);
 
         return CabinetResource::collection(Cabinet::where('lot', '!=', Lot::B)
             ->withCount('points')
