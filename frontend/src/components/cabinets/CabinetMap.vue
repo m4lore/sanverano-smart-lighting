@@ -62,6 +62,8 @@ onMounted(() => {
 watch(() => props.points, draw)
 watch(query, (q) => (selected.value = q?.id ?? null))
 watch(selected, (id, old) => {
+    const p = props.points.find((p) => p.id === id)
+    if (p && query.value?.id !== id) query.value = p
     markers.get(old)?.setRadius(5).closeTooltip().getElement().classList.remove('found')
     const m = markers.get(id)
     if (m) {

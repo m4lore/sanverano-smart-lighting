@@ -1,26 +1,17 @@
 <script setup>
-import { computed } from 'vue'
 import Button from 'primevue/button'
+import CabinetAlarms from './CabinetAlarms.vue'
 import CabinetMap from './CabinetMap.vue'
 import CommandControls from '@/components/commands/CommandControls.vue'
 import { kw } from '@/utils/format'
 
-const props = defineProps({
+defineProps({
     cabinet: { type: Object, required: true },
     points: { type: Array, required: true },
     control: { type: Object, default: null },
 })
 const pointId = defineModel('pointId', { type: Number, default: null })
 defineEmits(['close', 'send'])
-
-const stats = computed(() => [
-    { label: 'Lotto', value: props.cabinet.lot },
-    { label: 'Punti', value: props.cabinet.points },
-    { label: 'Online', value: props.cabinet.online },
-    { label: 'Offline', value: props.cabinet.offline },
-    { label: 'Potenza', value: `${kw(props.cabinet.power_w)} kW` },
-    { label: 'Allarmi attivi', value: props.cabinet.alarms },
-])
 </script>
 
 <template>
@@ -28,9 +19,19 @@ const stats = computed(() => [
         class="flex min-h-0 flex-col gap-4 overflow-y-auto rounded-xl border border-(--p-content-border-color) bg-(--p-content-background) p-4"
     >
         <div class="flex items-center justify-between">
-            <h3 class="text-lg font-semibold">
-                <span class="font-mono font-normal">{{ cabinet.code }}</span> · {{ cabinet.name }}
-            </h3>
+            <div>
+                <h3 class="text-lg font-semibold">
+                    <span class="font-mono font-normal">{{ cabinet.code }}</span> ·
+                    {{ cabinet.name }}
+                </h3>
+                <p class="mt-0.5 text-sm text-(--p-text-muted-color)">
+                    Lotto {{ cabinet.lot }} ·
+                    <span class="font-mono">{{ cabinet.points }}</span> punti ·
+                    <span class="font-mono">{{ cabinet.online }}</span> online ·
+                    <span class="font-mono">{{ cabinet.offline }}</span> offline ·
+                    <span class="font-mono">{{ kw(cabinet.power_w) }} kW</span>
+                </p>
+            </div>
             <Button
                 icon="pi pi-times"
                 text
@@ -40,6 +41,7 @@ const stats = computed(() => [
                 @click="$emit('close')"
             />
         </div>
+        <CabinetAlarms v-model="pointId" :alarms="cabinet.alarm_list" :points="points" />
         <CabinetMap v-model:selected="pointId" :points="points" class="shrink-0" />
         <CommandControls v-if="control" :control="control" @send="$emit('send', $event)" />
         <p
@@ -48,15 +50,5 @@ const stats = computed(() => [
         >
             Scegli un lampione sulla mappa per comandarlo
         </p>
-        <dl class="grid grid-cols-2 gap-3">
-            <div
-                v-for="s in stats"
-                :key="s.label"
-                class="rounded-lg border border-(--p-content-border-color) p-3"
-            >
-                <dt class="text-sm text-(--p-text-muted-color)">{{ s.label }}</dt>
-                <dd class="font-mono text-2xl">{{ s.value }}</dd>
-            </div>
-        </dl>
     </aside>
 </template>
