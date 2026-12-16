@@ -31,6 +31,7 @@ class IngestHistory
 
                 if ($a === null) {
                     $n->skipped++;
+
                     continue;
                 }
 
