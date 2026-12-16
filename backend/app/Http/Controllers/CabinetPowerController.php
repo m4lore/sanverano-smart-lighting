@@ -8,7 +8,6 @@ use App\Models\Cabinet;
 use App\Models\Reading;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
-use Illuminate\Support\Facades\DB;
 
 class CabinetPowerController extends Controller
 {
@@ -18,15 +17,9 @@ class CabinetPowerController extends Controller
         $ids = $cabinet->lot->isCabinetOnly()
             ? $cabinet->device()->pluck('id')
             : $cabinet->pointDevices()->pluck('devices.id');
-        $perDevice = Reading::whereIn('device_id', $ids)
-            ->where('measured_at', '>=', $query->since?->max($start) ?? $start)
-            ->selectRaw('substr(measured_at, 1, 16) as t, avg(power_w) as w')
-            ->groupBy('device_id', 't');
+        $readings = Reading::whereIn('device_id', $ids)
+            ->where('measured_at', '>=', $query->since?->max($start) ?? $start);
 
-        return PowerResource::collection(DB::query()->fromSub($perDevice, 'd')
-            ->selectRaw('t, sum(w) as w')
-            ->groupBy('t')
-            ->orderBy('t')
-            ->get());
+        return PowerResource::collection(Reading::powerSeries($readings, 16));
     }
 }

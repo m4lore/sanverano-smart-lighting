@@ -15,6 +15,7 @@ class CabinetController extends Controller
 
         return CabinetResource::collection(Cabinet::where('lot', '!=', Lot::B)
             ->withCount('points')
+            ->withSum('points', 'rated_power_w')
             ->with(['device' => $d, 'pointDevices' => $d])
             ->orderBy('lot')->orderBy('code')
             ->get());

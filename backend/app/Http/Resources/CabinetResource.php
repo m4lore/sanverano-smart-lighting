@@ -33,6 +33,7 @@ class CabinetResource extends JsonResource
             'lot' => $this->lot,
             'device_id' => $this->device?->id,
             'points' => $this->points_count,
+            'rated_w' => (int) $this->getAttribute('points_sum_rated_power_w'),
             'online' => $on,
             'offline' => $this->points_count - $on,
             'power_w' => round($up->sum(fn ($d) => (float) $d->state->power_w), 1),

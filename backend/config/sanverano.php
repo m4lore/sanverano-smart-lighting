@@ -13,9 +13,18 @@ return [
         'lng' => 9.1284,
         'sunset_offset_min' => -15,
         'sunrise_offset_min' => 15,
+        'timezone' => 'Europe/Rome',
+    ],
+
+    'profile' => [
+        'dim_at' => '23:00',
+        'full_at' => '05:00',
+        'dim_percent' => 70,
     ],
 
     'power_window_hours' => 6,
+
+    'recent_commands' => 5,
 
     'adapters' => [
         LuminaAdapter::class,

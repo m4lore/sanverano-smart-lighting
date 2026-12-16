@@ -13,7 +13,7 @@ class PowerResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            't' => CarbonImmutable::parse($this->resource->t.':00', 'UTC')->toAtomString(),
+            't' => CarbonImmutable::parse(str_pad($this->resource->t, 16, '0').':00', 'UTC')->toAtomString(),
             'w' => round((float) $this->resource->w, 1),
         ];
     }

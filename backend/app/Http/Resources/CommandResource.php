@@ -15,6 +15,10 @@ class CommandResource extends JsonResource
         return [
             'id' => $this->id,
             'device_id' => $this->device_id,
+            'target' => $this->whenLoaded('device', fn () => [
+                'type' => $this->device->owner_type,
+                'code' => $this->device->owner?->getAttribute('code'),
+            ]),
             'action' => $this->action,
             'value' => $this->value,
             'status' => $this->status,
