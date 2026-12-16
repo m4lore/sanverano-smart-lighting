@@ -2,8 +2,8 @@
 import Button from 'primevue/button'
 import CabinetAlarms from './CabinetAlarms.vue'
 import CabinetMap from './CabinetMap.vue'
-import CabinetPower from './CabinetPower.vue'
 import CommandControls from '@/components/commands/CommandControls.vue'
+import PowerChart from '@/components/plant/PowerChart.vue'
 import { kw } from '@/utils/format'
 
 defineProps({
@@ -52,6 +52,9 @@ defineEmits(['close', 'send'])
         >
             Scegli un lampione sulla mappa per comandarlo
         </p>
-        <CabinetPower :points="power" />
+        <section>
+            <h4 class="text-sm text-(--p-text-muted-color)">Potenza nelle ultime 6 ore, kW</h4>
+            <PowerChart :measured="power" class="mt-2 h-48" />
+        </section>
     </aside>
 </template>

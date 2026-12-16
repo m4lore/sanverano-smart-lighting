@@ -1,10 +1,11 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { getDevice } from '@/api/devices'
-import { sendCommand } from '@/api/commands'
+import { getCommands, sendCommand } from '@/api/commands'
 
 export const useCommandStore = defineStore('commands', () => {
     const device = ref(null)
+    const recent = ref([])
     const error = ref(null)
     let sending = false
     let target = null
@@ -53,5 +54,9 @@ export const useCommandStore = defineStore('commands', () => {
         sending = false
     }
 
-    return { device, error, pending, shown, load, send }
+    async function loadRecent() {
+        recent.value = (await getCommands().catch(() => null)) ?? recent.value
+    }
+
+    return { device, recent, error, pending, shown, load, send, loadRecent }
 })

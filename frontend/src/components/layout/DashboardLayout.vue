@@ -6,7 +6,7 @@ const user = { name: 'Operatore' }
 
 <template>
     <div class="relative flex h-dvh flex-col">
-        <RouterView class="min-h-0 flex-1 pb-6" />
+        <RouterView class="min-h-0 flex-1 overflow-y-auto pb-6" />
         <AppDock :user="user" />
     </div>
 </template>

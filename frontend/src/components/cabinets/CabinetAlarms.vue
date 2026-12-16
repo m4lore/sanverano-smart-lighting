@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { alarmLabel, since } from '@/utils/format'
 import '@/assets/styles/status.css'
 
 const props = defineProps({
@@ -8,30 +9,11 @@ const props = defineProps({
 })
 const pointId = defineModel({ type: Number, default: null })
 
-const labels = {
-    phase_loss: 'Mancanza fase',
-    door_open: 'Porta aperta',
-    overcurrent: 'Sovracorrente',
-    overvoltage: 'Sovratensione',
-    undervoltage: 'Sottotensione',
-    overtemperature: 'Sovratemperatura',
-    driver_fault: 'Guasto driver',
-    low_power_factor: 'Fattore di potenza basso',
-    manual_mode: 'Modalità manuale',
-    breaker_tripped: 'Interruttore scattato',
-}
-
-const since = (iso) => {
-    const d = new Date(iso)
-    const day = d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })
-    return `dal ${day} alle ${d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}`
-}
-
 const rows = computed(() =>
     props.alarms.map((a) => ({
         ...a,
         point: props.points.find((p) => p.id === a.point_id),
-        label: labels[a.code] ?? a.code,
+        label: alarmLabel(a.code),
         detail: `${a.raw_code} · ${since(a.started_at)}`,
     })),
 )

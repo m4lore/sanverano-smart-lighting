@@ -9,21 +9,29 @@ import {
     PointElement,
     Tooltip,
 } from 'chart.js'
-import { kw } from '@/utils/format'
+import { hour, kw } from '@/utils/format'
 
 Chart.register(Filler, LineController, LineElement, LinearScale, PointElement, Tooltip)
 
-const props = defineProps({ points: { type: Array, required: true } })
+const props = defineProps({
+    measured: { type: Array, required: true },
+    expected: { type: Array, default: () => [] },
+    range: { type: Object, default: null },
+    stepHours: { type: Number, default: 1 },
+    gapMinutes: { type: Number, default: null },
+})
 const el = useTemplateRef('el')
 let chart
 
-const HOUR = 60 * 60 * 1000
-
-const hour = (ms) =>
-    new Date(ms).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
+const MINUTE = 60 * 1000
+const HOUR = 60 * MINUTE
+const xy = (p) => ({ x: Date.parse(p.t), y: p.w })
 
 function draw() {
-    chart.data.datasets[0].data = props.points.map((p) => ({ x: Date.parse(p.t), y: p.w }))
+    chart.options.scales.x.min = props.range?.min
+    chart.options.scales.x.max = props.range?.max
+    chart.data.datasets[0].data = props.measured.map(xy)
+    chart.data.datasets[1].data = props.expected.map(xy)
     chart.update('none')
 }
 
@@ -42,6 +50,14 @@ onMounted(() => {
                     backgroundColor: v('--p-content-hover-background'),
                     fill: true,
                     pointRadius: 0,
+                    spanGaps: props.gapMinutes && props.gapMinutes * MINUTE,
+                },
+                {
+                    data: [],
+                    borderColor: v('--p-text-muted-color'),
+                    borderWidth: 1.5,
+                    borderDash: [5, 4],
+                    pointRadius: 0,
                 },
             ],
         },
@@ -56,15 +72,20 @@ onMounted(() => {
                     grid: { display: false },
                     ticks: { ...ticks, callback: hour },
                     afterBuildTicks: (axis) => {
+                        const step = props.stepHours * HOUR
                         axis.ticks = []
-                        for (let t = Math.ceil(axis.min / HOUR) * HOUR; t <= axis.max; t += HOUR)
+                        for (let t = Math.ceil(axis.min / HOUR) * HOUR; t <= axis.max; t += step)
                             axis.ticks.push({ value: t })
                     },
                 },
                 y: {
                     beginAtZero: true,
                     grid: { color: v('--p-content-border-color') },
-                    ticks: { ...ticks, callback: kw },
+                    ticks: {
+                        ...ticks,
+                        callback: (w) =>
+                            (w / 1000).toLocaleString('it-IT', { maximumFractionDigits: 1 }),
+                    },
                 },
             },
             plugins: {
@@ -74,7 +95,10 @@ onMounted(() => {
                     bodyFont: ticks.font,
                     callbacks: {
                         title: ([i]) => hour(i.parsed.x),
-                        label: (i) => `${kw(i.parsed.y)} kW`,
+                        label: (i) => {
+                            const name = i.datasetIndex ? 'attesa ' : 'misurata '
+                            return `${props.expected.length ? name : ''}${kw(i.parsed.y)} kW`
+                        },
                     },
                 },
             },
@@ -83,13 +107,10 @@ onMounted(() => {
     draw()
 })
 
-watch(() => props.points, draw)
+watch(() => [props.measured, props.expected, props.range], draw)
 onBeforeUnmount(() => chart?.destroy())
 </script>
 
 <template>
-    <section>
-        <h4 class="text-sm text-(--p-text-muted-color)">Potenza nelle ultime 6 ore, kW</h4>
-        <div class="relative mt-2 h-48"><canvas ref="el" /></div>
-    </section>
+    <div class="relative"><canvas ref="el" /></div>
 </template>
