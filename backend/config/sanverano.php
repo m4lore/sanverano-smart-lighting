@@ -15,6 +15,8 @@ return [
         'sunrise_offset_min' => 15,
     ],
 
+    'power_window_hours' => 6,
+
     'adapters' => [
         LuminaAdapter::class,
         Cp3000Adapter::class,
