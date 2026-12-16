@@ -25,6 +25,7 @@ const selected = computed({
         scroll-height="flex"
         size="small"
         class="min-h-0 p-2"
+        :pt="{ tableContainer: { class: 'pb-20' } }"
     >
         <Column field="code" header="Quadro" body-class="font-mono" />
         <Column header="Stato">

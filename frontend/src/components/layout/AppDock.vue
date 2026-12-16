@@ -28,7 +28,7 @@ const initials = computed(() =>
     <Dock
         :model="items"
         position="bottom"
-        class="pb-4"
+        class="pb-8"
         :pt="{ listContainer: { class: 'shadow-lg backdrop-blur' } }"
     >
         <template #item="{ item }">

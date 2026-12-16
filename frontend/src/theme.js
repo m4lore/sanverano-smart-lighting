@@ -14,7 +14,7 @@ export default definePreset(Aura, {
     primitive: { traffic: { yellow: '#f7b500' } },
     semantic: {
         primary: neutral,
-        formField: { borderRadius: '9999px' },
+        formField: { borderRadius: '9999rem' },
         colorScheme: {
             light: {
                 surface: { 0: '#ffffff', ...neutral },
@@ -50,10 +50,10 @@ export default definePreset(Aura, {
             root: {
                 background: 'color-mix(in srgb, {content.background} 80%, transparent)',
                 borderColor: '{content.border.color}',
-                borderRadius: '9999px',
+                borderRadius: '9999rem',
                 padding: '0.375rem',
             },
-            item: { borderRadius: '9999px', padding: '0.125rem' },
+            item: { borderRadius: '9999rem', padding: '0.125rem' },
         },
     },
 })
