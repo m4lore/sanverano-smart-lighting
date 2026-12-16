@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { usePlantStore } from '@/stores/plant'
 import { useCommandStore } from '@/stores/commands'
+import { usePowerStore } from '@/stores/power'
 import { usePolling } from '@/composables/usePolling'
 import PageFrame from '@/components/layout/PageFrame.vue'
 import CabinetList from '@/components/cabinets/CabinetList.vue'
@@ -9,6 +10,7 @@ import CabinetPanel from '@/components/cabinets/CabinetPanel.vue'
 
 const plant = usePlantStore()
 const commands = useCommandStore()
+const power = usePowerStore()
 const selectedId = ref(null)
 const pointId = ref(null)
 const cabinet = computed(() => plant.cabinets.find((c) => c.id === selectedId.value))
@@ -38,9 +40,11 @@ const control = computed(() =>
 
 watch(selectedId, () => (pointId.value = null))
 watch(targetId, commands.load, { immediate: true })
+watch(selectedId, power.load)
 
 usePolling(plant.load)
 usePolling(() => commands.load(targetId.value))
+usePolling(() => power.load(selectedId.value))
 onMounted(plant.loadPoints)
 </script>
 
@@ -66,6 +70,7 @@ onMounted(plant.loadPoints)
                 v-model:point-id="pointId"
                 :cabinet="cabinet"
                 :points="points"
+                :power="power.points"
                 :control="control"
                 @send="commands.send"
                 @close="selectedId = null"

@@ -2,12 +2,14 @@
 import Button from 'primevue/button'
 import CabinetAlarms from './CabinetAlarms.vue'
 import CabinetMap from './CabinetMap.vue'
+import CabinetPower from './CabinetPower.vue'
 import CommandControls from '@/components/commands/CommandControls.vue'
 import { kw } from '@/utils/format'
 
 defineProps({
     cabinet: { type: Object, required: true },
     points: { type: Array, required: true },
+    power: { type: Array, required: true },
     control: { type: Object, default: null },
 })
 const pointId = defineModel('pointId', { type: Number, default: null })
@@ -50,5 +52,6 @@ defineEmits(['close', 'send'])
         >
             Scegli un lampione sulla mappa per comandarlo
         </p>
+        <CabinetPower :points="power" />
     </aside>
 </template>
