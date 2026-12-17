@@ -57,13 +57,14 @@ onMounted(plant.loadPoints)
         :failed="plant.failed"
     >
         <div
-            class="grid min-h-0 flex-1 gap-4"
-            :class="cabinet ? 'grid-cols-[13fr_7fr]' : 'grid-cols-1'"
+            class="grid min-h-0 flex-1 grid-cols-1 gap-4"
+            :class="{ 'lg:grid-cols-[13fr_7fr]': cabinet }"
         >
             <CabinetList
                 v-model="selectedId"
                 :cabinets="plant.cabinets"
                 class="rounded-xl border border-(--p-content-border-color) bg-(--p-content-background)"
+                :class="{ 'max-lg:hidden': cabinet }"
             />
             <CabinetPanel
                 v-if="cabinet"

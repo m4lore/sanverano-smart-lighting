@@ -28,6 +28,7 @@ const initials = computed(() =>
     <Dock
         :model="items"
         position="bottom"
+        breakpoint="0rem"
         class="pb-8"
         :pt="{ listContainer: { class: 'shadow-lg backdrop-blur' } }"
     >

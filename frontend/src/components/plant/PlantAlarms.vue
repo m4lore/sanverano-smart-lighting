@@ -44,7 +44,7 @@ const title = computed(() =>
             <li
                 v-for="c in rows"
                 :key="c.id"
-                class="grid grid-cols-[7rem_1fr_auto] items-center gap-4 border-t border-(--p-content-border-color) py-3"
+                class="grid items-center gap-2 border-t sm:grid-cols-[7rem_1fr_auto] sm:gap-4 border-(--p-content-border-color) py-3"
             >
                 <CabinetStatus :cabinet="c" class="justify-self-start" />
                 <div>

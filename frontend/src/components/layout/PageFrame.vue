@@ -31,7 +31,7 @@ defineProps({
                 <PlantKpis :kpis="kpis" />
             </div>
         </header>
-        <main class="-mt-13 flex min-h-0 flex-1 flex-col px-6">
+        <main class="-mt-13 flex min-h-0 flex-1 flex-col px-6 max-lg:flex-none max-lg:pb-24">
             <slot />
         </main>
     </div>

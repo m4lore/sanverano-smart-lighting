@@ -32,13 +32,38 @@ const selected = computed({
             <template #body="{ data }"><CabinetStatus :cabinet="data" /></template>
         </Column>
         <Column field="name" header="Nome" />
-        <Column field="lot" header="Lotto" />
-        <Column field="points" header="Punti" body-class="font-mono" />
-        <Column field="online" header="Online" body-class="font-mono" />
-        <Column field="offline" header="Offline" body-class="font-mono" />
+        <Column
+            field="lot"
+            header="Lotto"
+            header-class="max-md:hidden"
+            body-class="max-md:hidden"
+        />
+        <Column
+            field="points"
+            header="Punti"
+            header-class="max-md:hidden"
+            body-class="font-mono max-md:hidden"
+        />
+        <Column
+            field="online"
+            header="Online"
+            header-class="max-md:hidden"
+            body-class="font-mono max-md:hidden"
+        />
+        <Column
+            field="offline"
+            header="Offline"
+            header-class="max-md:hidden"
+            body-class="font-mono max-md:hidden"
+        />
         <Column field="power_w" header="Potenza (kW)" body-class="font-mono">
             <template #body="{ data }">{{ kw(data.power_w) }}</template>
         </Column>
-        <Column field="alarms" header="Allarmi" body-class="font-mono" />
+        <Column
+            field="alarms"
+            header="Allarmi"
+            header-class="max-md:hidden"
+            body-class="font-mono max-md:hidden"
+        />
     </DataTable>
 </template>

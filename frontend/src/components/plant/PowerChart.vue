@@ -70,7 +70,7 @@ onMounted(() => {
                     type: 'linear',
                     bounds: 'data',
                     grid: { display: false },
-                    ticks: { ...ticks, callback: hour },
+                    ticks: { ...ticks, maxRotation: 0, callback: hour },
                     afterBuildTicks: (axis) => {
                         const step = props.stepHours * HOUR
                         axis.ticks = []

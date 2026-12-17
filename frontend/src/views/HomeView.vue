@@ -27,7 +27,7 @@ onMounted(plant.loadPoints)
         :updated-at="plant.updatedAt"
         :failed="plant.failed"
     >
-        <div class="grid grid-cols-[13fr_7fr] items-start gap-4 pb-24">
+        <div class="grid grid-cols-1 items-start gap-4 pb-24 lg:grid-cols-[13fr_7fr]">
             <div class="flex flex-col gap-4">
                 <PlantAlarms
                     :cabinets="plant.cabinets"
