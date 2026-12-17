@@ -18,6 +18,12 @@
     --band-background: var(--p-surface-800);
 }
 
+@media (width < 40rem) {
+    html {
+        font-size: 81.25%;
+    }
+}
+
 body {
     background: var(--app-background);
     color: var(--p-text-color);
