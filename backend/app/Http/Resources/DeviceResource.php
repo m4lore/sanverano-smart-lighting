@@ -24,7 +24,7 @@ class DeviceResource extends JsonResource
             'power_w' => $s ? (float) $s->power_w : null,
             'last_seen_at' => $s?->last_seen_at,
             'values' => $s?->data,
-            'actions' => $this->vendor->adapter()->commandActions(),
+            'actions' => $this->vendor->adapter()?->commandActions() ?? [],
             'lit' => app(AstronomicalClock::class)->isLit(CarbonImmutable::now()),
             'command' => $this->lastCommand ? new CommandResource($this->lastCommand) : null,
         ];

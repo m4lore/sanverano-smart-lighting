@@ -16,7 +16,7 @@ class SendCommand
 {
     public function handle(Device $device, User $user, NewCommand $data): Command
     {
-        $a = $device->vendor->adapter();
+        $a = $device->vendor->adapter() ?? throw ValidationException::withMessages(['action' => 'Questo dispositivo non accetta comandi.']);
 
         if (! in_array($data->action, $a->commandActions(), true)) throw ValidationException::withMessages(['action' => "Questo dispositivo non accetta il comando {$data->action->value}."]);
 

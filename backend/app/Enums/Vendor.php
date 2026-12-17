@@ -19,9 +19,8 @@ enum Vendor: string
         };
     }
 
-    public function adapter(): VendorAdapter
+    public function adapter(): ?VendorAdapter
     {
-        return collect(config('sanverano.adapters'))->map(fn ($c) => app($c))->first(fn ($a) => $a->vendor() === $this)
-            ?? throw new \Exception("Nessun adattatore configurato per il fornitore {$this->value}");
+        return collect(config('sanverano.adapters'))->map(fn ($c) => app($c))->first(fn ($a) => $a->vendor() === $this);
     }
 }
