@@ -1,16 +1,15 @@
 <script setup>
 import { computed } from 'vue'
-import { kw } from '@/utils/format'
+import { count, kw } from '@/utils/format'
 import '@/assets/styles/status.css'
 
 const props = defineProps({ kpis: { type: Object, required: true } })
 
-const n = (v) => v.toLocaleString('it-IT', { useGrouping: 'always' })
 const items = computed(() => [
-    { label: 'Punti online', value: n(props.kpis.online) },
-    { label: 'Punti offline', value: n(props.kpis.offline) },
+    { label: 'Punti online', value: count(props.kpis.online) },
+    { label: 'Punti offline', value: count(props.kpis.offline) },
     { label: 'Potenza istantanea', value: `${kw(props.kpis.powerW)} kW` },
-    { label: 'Allarmi attivi', value: n(props.kpis.alarms), alert: props.kpis.alarms > 0 },
+    { label: 'Allarmi attivi', value: count(props.kpis.alarms), alert: props.kpis.alarms > 0 },
 ])
 </script>
 

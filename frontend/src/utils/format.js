@@ -4,10 +4,22 @@ export const kw = (w) =>
 export const hour = (t) =>
     new Date(t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })
 
-export const since = (iso) => {
-    const day = new Date(iso).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })
-    return `dal ${day} alle ${hour(iso)}`
-}
+export const count = (v) => Math.round(v).toLocaleString('it-IT', { useGrouping: 'always' })
+
+export const percent = (v) =>
+    `${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
+
+export const day = (t) =>
+    new Date(t).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' })
+
+export const since = (iso) => `dal ${day(iso)} alle ${hour(iso)}`
+
+const shapes = { constant: 'Costante', step: 'A gradino', drift: 'In deriva' }
+
+export const deviationLabel = (c) =>
+    !c.out && c.shape === 'constant'
+        ? null
+        : `${shapes[c.shape]}, ${c.deviation > 0 ? 'sopra' : 'sotto'} l'atteso`
 
 const alarms = {
     phase_loss: 'Mancanza fase',
