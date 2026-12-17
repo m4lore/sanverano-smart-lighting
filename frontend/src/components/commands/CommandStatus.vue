@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import { day } from '@/utils/format'
 import '@/assets/styles/status.css'
 
 const props = defineProps({ command: { type: Object, required: true } })
@@ -25,7 +26,11 @@ const status = computed(() => {
     const reason = props.command.status === 'failed' && reasons[props.command.ack_code]
     return { icon, label: reason ? `${label}: ${reason}` : label }
 })
-const time = computed(() => new Date(props.command.sent_at).toLocaleTimeString('it-IT'))
+const sent = computed(() => new Date(props.command.sent_at))
+const time = computed(() => sent.value.toLocaleTimeString('it-IT'))
+const date = computed(() =>
+    sent.value.toDateString() === new Date().toDateString() ? null : day(sent.value),
+)
 </script>
 
 <template>
@@ -36,7 +41,11 @@ const time = computed(() => new Date(props.command.sent_at).toLocaleTimeString('
         <p class="text-(--p-text-muted-color)">
             {{ actions[command.action] }}
             <span v-if="command.action === 'dim'" class="font-mono">{{ command.value }}%</span>
-            · inviato alle <span class="font-mono">{{ time }}</span>
+            · inviato
+            <template v-if="date">
+                il <span class="font-mono">{{ date }}</span>
+            </template>
+            alle <span class="font-mono">{{ time }}</span>
         </p>
     </div>
 </template>
