@@ -11,7 +11,10 @@ const plant = usePlantStore()
 const html = document.documentElement
 const dark = ref(html.classList.contains('app-dark'))
 
-watch(dark, (on) => html.classList.toggle('app-dark', on))
+watch(dark, (on) => {
+    html.classList.toggle('app-dark', on)
+    localStorage.setItem('theme', on ? 'dark' : 'light')
+})
 usePolling(plant.load)
 </script>
 

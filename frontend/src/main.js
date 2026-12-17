@@ -11,6 +11,8 @@ import App from './App.vue'
 import router from './router'
 import Segnaletica from './theme'
 
+document.documentElement.classList.toggle('app-dark', localStorage.getItem('theme') === 'dark')
+
 const app = createApp(App)
 
 app.use(createPinia())
