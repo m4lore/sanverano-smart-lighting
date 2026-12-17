@@ -26,6 +26,12 @@ return [
 
     'recent_commands' => 5,
 
+    'report' => [
+        'from' => '2026-07-02 00:00:00',
+        'to' => '2026-08-01 00:00:00',
+        'tolerance_percent' => 15,
+    ],
+
     'adapters' => [
         LuminaAdapter::class,
         Cp3000Adapter::class,
