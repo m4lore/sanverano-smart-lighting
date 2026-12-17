@@ -68,7 +68,7 @@ docker compose exec backend php artisan history:import
 docker compose start worker
 ```
 
-L'import dura circa 14 minuti. Scrive «Importazione dello storico in corso...» e poi niente fino alla fine, quando mostra una tabella: 279.994 letture nuove, 1.111 doppioni scartati, 89.280 righe del Lotto B saltate, 0 errori.
+L'import dura circa 14 minuti. Scrive «Importazione dello storico in corso...» e poi niente fino alla fine, quando mostra una tabella: 279.994 letture nuove, 1.111 doppioni scartati, 89.280 righe del Lotto B saltate e 1 errore, cioè l'ultima riga del file, che è vuota.
 
 Senza storico la dashboard in tempo reale funziona lo stesso, ma il Report 30 giorni non ha energia da confrontare e tutti i quadri risultano a −100%. Il periodo del report (dal 2 luglio al 1° agosto 2026, UTC) è in `config/sanverano.php`.
 
