@@ -23,7 +23,7 @@ Se una porta è occupata (per esempio da un MySQL già acceso sulla 3306), `dock
 ## Avvio
 
 ```bash
-git clone <url della repo> sanverano
+git clone https://github.com/m4lore/sanverano-smart-lighting.git sanverano
 cd sanverano
 docker compose up -d
 ```
