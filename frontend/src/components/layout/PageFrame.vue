@@ -17,9 +17,16 @@ defineProps({
             class="flex flex-col gap-8 bg-(--band-background) px-6 pt-4 pb-19 text-(--band-text)"
         >
             <div class="flex flex-wrap items-center justify-between gap-4">
-                <div class="flex items-baseline gap-3">
-                    <p class="text-lg font-bold">Sanverano</p>
-                    <p class="text-sm text-(--band-muted)">
+                <div
+                    class="flex h-10 min-w-0 items-center gap-2.5 rounded-full border border-(--band-border) pr-4 pl-1.25"
+                >
+                    <span
+                        class="flex size-7.5 flex-none items-center justify-center rounded-full bg-(--p-highlight-background) text-(--p-highlight-color)"
+                    >
+                        <i class="pi pi-lightbulb" />
+                    </span>
+                    <p class="font-bold">Sanverano</p>
+                    <p class="min-w-0 truncate text-sm text-(--band-muted)">
                         Telecontrollo dell'illuminazione pubblica
                     </p>
                 </div>
