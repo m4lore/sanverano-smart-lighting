@@ -19,7 +19,7 @@ onMounted(report.load)
 <template>
     <PageFrame
         title="Report 30 giorni"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        description="Energia misurata e attesa dei quadri del lotto C, dal 2 luglio al 1° agosto 2026. Un quadro è fuori tolleranza se lo scarto sul mese supera il 15%."
         :kpis="plant.kpis"
         :updated-at="plant.updatedAt"
         :failed="plant.failed"

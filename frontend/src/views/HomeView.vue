@@ -22,7 +22,7 @@ onMounted(plant.loadPoints)
 <template>
     <PageFrame
         title="Home"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        description="Gli allarmi aperti, la potenza dell'impianto stanotte e gli ultimi comandi inviati."
         :kpis="plant.kpis"
         :updated-at="plant.updatedAt"
         :failed="plant.failed"

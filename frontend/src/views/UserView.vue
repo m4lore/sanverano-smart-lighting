@@ -18,7 +18,7 @@ usePolling(plant.load)
 <template>
     <PageFrame
         :title="user.name"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        description="Le impostazioni del tuo profilo."
         :kpis="plant.kpis"
         :updated-at="plant.updatedAt"
         :failed="plant.failed"

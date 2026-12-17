@@ -51,7 +51,7 @@ onMounted(plant.loadPoints)
 <template>
     <PageFrame
         title="Quadri"
-        description="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+        description="Lo stato dei quadri in tempo reale. Apri un quadro per vederne allarmi, mappa, comandi e potenza."
         :kpis="plant.kpis"
         :updated-at="plant.updatedAt"
         :failed="plant.failed"

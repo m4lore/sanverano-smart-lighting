@@ -19,7 +19,9 @@ defineProps({
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div class="flex items-baseline gap-3">
                     <p class="text-lg font-bold">Sanverano</p>
-                    <p class="text-sm text-(--band-muted)">Lorem ipsum dolor sit amet</p>
+                    <p class="text-sm text-(--band-muted)">
+                        Telecontrollo dell'illuminazione pubblica
+                    </p>
                 </div>
                 <PlantStatus :updated-at="updatedAt" :failed="failed" />
             </div>
